@@ -1,0 +1,1 @@
+At the time of this writing, our CUDA-enabled version of the UDAT algorithms in this repository is officially open-source under the terms of the [MIT License](https://en.wikipedia.org/wiki/MIT_License). Please refer to the [`LICENSE.txt`](https://github.com/kjarosz/new_cuda_udat/blob/master/LICENSE.txt) file in the top-level directory of the repository for the full terms.
