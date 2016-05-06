@@ -1,4 +1,10 @@
-`compute_haarlick_on_cuda(cPixels, cWidths, cHeights, cDepths, cOutputs, cSizes, cBits);`
+# Signature #
+
+```C
+compute_haarlick_on_cuda(cPixels, cWidths, cHeights, cDepths, cOutputs, cSizes, cBits);
+```
+
+# Usage #
 
 Accepts CUDA-allocated variables of `cPixels`, `cWidths`, `cHeights`, `cDepths`, `cOutputs`, `cSizes`, and `cBits`. 
 
