@@ -2,6 +2,7 @@
 
 ```C
 void CUDASignatures::compute_zernike_on_cuda(pix_data **images, int *widths, int *heights, int *depths, double *outputs, long *sizes)
+__global__ void zernike(pix_data **images, int *widths, int *heights, int *depths, double *d, double *r, double *zvalues, long *output_size);
 ```
 
 # Usage #
@@ -12,6 +13,9 @@ Accepts CUDA-allocated variables of `images`, `widths`, `heights`, `depths`, `ou
 - `widths` is an array of `int`s containing image widths for each image to be processed.
 - `heights` is an array of `int`s containing image heights for each image to be processed.
 - `depths` is an array of `int`s containing image depths for each image to be processed.
-- `outputs` is the output array of `double`s populated by the function for each image. 
+- `outputs` is the output array of `double`s populated by the function for each image.
+- `sizes` is an array of `long`s.
+
+This function in turn calls the `zernike` function.
 
 **TODO**
