@@ -3,8 +3,8 @@ The algorithms in this project are CUDA-enabled versions of those from the origi
 So far, the project contains code for the following algorithms modified to use CUDA:
 
 - Zernicke
-- Haralick
-- Multi-scale histograms
+- [Haralick](https://github.com/kjarosz/new_cuda_udat/wiki/Haralick-Documentation)
+- [Multi-scale histograms](https://github.com/kjarosz/new_cuda_udat/wiki/Multiscale-Histogram-Documentation)
 
 Some of the other algorithms which still need to be converted include:
 
