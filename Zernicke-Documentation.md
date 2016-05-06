@@ -6,4 +6,11 @@ void CUDASignatures::compute_zernike_on_cuda(pix_data **images, int *widths, int
 
 # Usage #
 
+Accepts CUDA-allocated variables of `images`, `widths`, `heights`, `depths`, `outputs`, and `sizes`.
+
+- `images` is an array of `pixel_data` for each image to be processed.
+- `widths` is an array of `int`s containing image widths for each image to be processed.
+- `heights` is an array of `int`s containing image heights for each image to be processed.
+- `depths` is an array of `int`s containing image depths for each image to be processed.
+
 **TODO**
