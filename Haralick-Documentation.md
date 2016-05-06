@@ -1,7 +1,10 @@
-# Signature #
+# Signatures #
 
 ```C
 compute_haarlick_on_cuda(cPixels, cWidths, cHeights, cDepths, cOutputs, cSizes, cBits);
+haarlick(pix_data *pixels, double *distance, double *out, int *height, int *width, int *depth, unsigned short int *bits);
+BasicStatistics(pix_data *color_data, double *min, double *max, int bins, int num_pixels);
+Extract_Texture_Features(int distance, int angle, register u_int8_t **grays, int rows, int cols, int max_val);
 ```
 
 # Usage #
@@ -34,7 +37,7 @@ Accepts CUDA-allocated variables of `cPixels`, `cWidths`, `cHeights`, `cDepths`,
 
 This function calls 
 
-`__global__ void haarlick(pix_data *pixels, double *distance, double *out, int *height, int *width, int *depth, unsigned short int *bits)` 
+`haarlick` 
 
 This function accepts:
 * pixels same as cPixels
@@ -47,7 +50,7 @@ This function accepts:
 
 This is the main Haarlick function which actually performs the calculations. First it calls 
 
-`__device__ void BasicStatistics(pix_data *color_data, double *min, double *max, int bins, int num_pixels)`
+`BasicStatistics`
 
 which accepts:
 
@@ -61,8 +64,7 @@ This function will return the average min/max intensity values of the images in 
 
 The `haarlick` function will now call the 
 
-`__device__ __host__ TEXTURE * Extract_Texture_Features(int distance, int angle,
-	register u_int8_t **grays, int rows, int cols, int max_val)`
+`ExtractTextureFeatures`
 
 function which computes the values listed above (Angular Second Moment, Contrast, Correlation, etc)
 
