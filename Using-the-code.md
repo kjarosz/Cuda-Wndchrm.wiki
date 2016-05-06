@@ -1,1 +1,1 @@
-**TODO**
+The application accepts only one argument and it is the directory containing the classes of images. The folder structure expected consists of a root directory and multiple folders for each class of images. The images will have to be placed into the class directories, otherwise they will not be read. The output of the application will be saved in the root directory.
