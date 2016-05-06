@@ -40,33 +40,33 @@ This function calls
 `haarlick` 
 
 This function accepts:
-* pixels same as cPixels
-* distance which is a global variable declared in `compute_haarlick_on_cuda` set to 0
-* out same as cOutputs
-* height same as cHeights
-* width same as cWidths
-* depth same as cDepths
-* bits same as cBits
+* `pixels`: Same as `cPixels`.
+* `distance`: A global variable declared in `compute_haarlick_on_cuda`, set to 0.
+* `out`: Same as `cOutputs`.
+* `height`: Same as `cHeights`.
+* `width`: Same as `cWidths`.
+* `depth`: Same as `cDepths`.
+* `bits`: Same as `cBits`.
 
-This is the main Haarlick function which actually performs the calculations. First it calls 
+This is the main Haarlick function which actually performs the calculations. First it calls:
 
 `BasicStatistics`
 
 which accepts:
 
-* color_data same as cPixels
-* min and array of doubles
-* max an array of doubles
-* bins an int, set to 0 always
-* num_pixels an int which is set to the amount of pixels in the image (height*width*depth)
+* `color_data`: Same as `cPixels`.
+* `min`: An array of `double`s.
+* `max`: An array of `double`s.
+* `bins`: An `int`, set to 0 always.
+* `num_pixels` An `int` which is set to the amount of pixels in the image (`height*width*depth`).
 
-This function will return the average min/max intensity values of the images in the arrays of min and max.
+This function will return the average min/max intensity values of the images in the arrays of `min` and `max`.
 
 The `haarlick` function will now call the 
 
 `ExtractTextureFeatures`
 
-function which computes the values listed above (Angular Second Moment, Contrast, Correlation, etc)
+function which computes the values listed above (Angular Second Moment, Contrast, Correlation, etc.).
 
-After these values are computed and set the `out` variable is populated with the calculated values and the function ends. 
+After these values are computed and set, the `out` variable is populated with the calculated values and the function ends. 
 The `compute_haarlick_on_cuda` function will now place the values placed into `out` into the output file that the program generates.
