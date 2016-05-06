@@ -27,4 +27,6 @@ This function in turn calls the `zernike` function, with the following inputs:
 - `z_values`: An array of `double`s.
 - `output_size`: An array of `long`s.
 
+More information on the Zernicke algorithm itself can be found here: http://murphylab.web.cmu.edu/publications/boland/boland_node25.html
+
 **TODO**
