@@ -11,7 +11,7 @@ You will need to be using a Windows PC with an NVIDIA graphics card with CUDA te
 
 #Compiling the code
 
-**TODO**
+The Visual Studio project is already prepared and ready to compile. Simply go into the Build menu and hit Build Solution, and the code will be compiled.
 
 [1]: https://github.com/kjarosz/new_cuda_udat/wiki/Getting-the-code
 [2]: https://developer.nvidia.com/cuda-toolkit
