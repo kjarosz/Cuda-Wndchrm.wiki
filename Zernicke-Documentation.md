@@ -16,6 +16,15 @@ Accepts CUDA-allocated variables of `images`, `widths`, `heights`, `depths`, `ou
 - `outputs` is the output array of `double`s populated by the function for each image.
 - `sizes` is an array of `long`s.
 
-This function in turn calls the `zernike` function.
+This function in turn calls the `zernike` function, with the following inputs:
+
+- `images`: Same as `images` above.
+- `widths`: Same as `widths` above.
+- `heights`: Same as `heights` above.
+- `depths`: Same as `depths` above.
+- `d`: An array of `double`s.
+- `r`: An array of `double`s.
+- `z_values`: An array of `double`s.
+- `output_size`: An array of `long`s.
 
 **TODO**
