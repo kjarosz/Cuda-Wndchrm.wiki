@@ -1,4 +1,10 @@
-`void CUDASignatures::compute_histogram_on_cuda(pix_data **images, int *widths, int *heights, int *depths, double *outputs, long *sizes, int *bits)`
+# Signature #
+
+```C
+void CUDASignatures::compute_histogram_on_cuda(pix_data **images, int *widths, int *heights, int *depths, double *outputs, long *sizes, int *bits)
+```
+
+# Usage #
 
 Accepts CUDA-allocated variables of `cPixels`, `cWidths`, `cHeights`, `cDepths`, `cOutputs`, `cSizes`, and `cBits`.
 
@@ -12,13 +18,17 @@ Accepts CUDA-allocated variables of `cPixels`, `cWidths`, `cHeights`, `cDepths`,
 
 This function launches the kernel which will run the function:
 
-`__device__ void multiscalehistogram(pix_data *data, double *out, int *width, int *height, int *depth, int *bits)`
+```C
+__device__ void multiscalehistogram(pix_data *data, double *out, int *width, int *height, int *depth, int *bits)
+```
 
 This accepts all of the same variables that the `compute_histogram_on_cuda` accepts.
 
 This function will run through each set of pixel data passed to it and run the function:
 
-`__device__ void histogram(pix_data *data, double *bins, unsigned short bins_num, int imhist, int *width, int *height, int *depth, int *bits)`
+```C
+__device__ void histogram(pix_data *data, double *bins, unsigned short bins_num, int imhist, int *width, int *height, int *depth, int *bits)
+```
 
 This function accepts:
 * `data`: An array of `pix_data`.
