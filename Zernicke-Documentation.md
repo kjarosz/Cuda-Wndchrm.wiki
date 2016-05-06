@@ -12,5 +12,6 @@ Accepts CUDA-allocated variables of `images`, `widths`, `heights`, `depths`, `ou
 - `widths` is an array of `int`s containing image widths for each image to be processed.
 - `heights` is an array of `int`s containing image heights for each image to be processed.
 - `depths` is an array of `int`s containing image depths for each image to be processed.
+- `outputs` is the output array of `double`s populated by the function for each image. 
 
 **TODO**
