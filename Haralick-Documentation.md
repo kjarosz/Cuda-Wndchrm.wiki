@@ -31,3 +31,40 @@ Accepts CUDA-allocated variables of `cPixels`, `cWidths`, `cHeights`, `cDepths`,
 
 * `cSizes` is an array of `long` type containing the size of the images.
 * `cBits` is an array of `int`s containing the bit size of the images.
+
+This function calls 
+
+`__global__ void haarlick(pix_data *pixels, double *distance, double *out, int *height, int *width, int *depth, unsigned short int *bits)` 
+
+This function accepts:
+* pixels same as cPixels
+* distance which is a global variable declared in `compute_haarlick_on_cuda` set to 0
+* out same as cOutputs
+* height same as cHeights
+* width same as cWidths
+* depth same as cDepths
+* bits same as cBits
+
+This is the main Haarlick function which actually performs the calculations. First it calls 
+
+`__device__ void BasicStatistics(pix_data *color_data, double *min, double *max, int bins, int num_pixels)`
+
+which accepts:
+
+* color_data same as cPixels
+* min and array of doubles
+* max an array of doubles
+* bins an int, set to 0 always
+* num_pixels an int which is set to the amount of pixels in the image (height*width*depth)
+
+This function will return the average min/max intensity values of the images in the arrays of min and max.
+
+The `haarlick` function will now call the 
+
+`__device__ __host__ TEXTURE * Extract_Texture_Features(int distance, int angle,
+	register u_int8_t **grays, int rows, int cols, int max_val)`
+
+function which computes the values listed above (Angular Second Moment, Contrast, Correlation, etc)
+
+After these values are computed and set the `out` variable is populated with the calculated values and the function ends. 
+The `compute_haarlick_on_cuda` function will now place the values placed into `out` into the output file that the program generates.
