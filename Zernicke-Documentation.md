@@ -3,6 +3,7 @@
 ```C
 void CUDASignatures::compute_zernike_on_cuda(pix_data **images, int *widths, int *heights, int *depths, double *outputs, long *sizes)
 __global__ void zernike(pix_data **images, int *widths, int *heights, int *depths, double *d, double *r, double *zvalues, long *output_size);
+__device__ void znl(long n, long l, double *X, double *Y, double *P, int size, double *out_r, double *out_i);
 ```
 
 # Usage #
@@ -27,6 +28,15 @@ This function in turn calls the `zernike` function, with the following inputs:
 - `z_values`: An array of `double`s.
 - `output_size`: An array of `long`s.
 
-More information on the Zernicke algorithm itself can be found here: http://murphylab.web.cmu.edu/publications/boland/boland_node25.html
+This function in turn calls the `znl` function, with the following inputs:
 
-**TODO**
+- `n`: A `long`.
+- `l`: A `long`.
+- `X`: An array of `double`s.
+- `Y`: An array of `double`s.
+- `P`: An array of `double`s.
+- `size`: An `int`.
+- `out_r`: An array of `double`s.
+- `out_i`: An array of `double`s.
+
+More information on the Zernicke algorithm itself can be found here: http://murphylab.web.cmu.edu/publications/boland/boland_node25.html
