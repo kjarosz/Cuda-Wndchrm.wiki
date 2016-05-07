@@ -23,7 +23,7 @@ This function in turn calls the `zernike` function, with the following inputs:
 - `heights`: Same as `heights` above.
 - `depths`: Same as `depths` above.
 - `d`: An array of `double`s.
-- `r`: An array of `double`s.
+- `r`: An array of `double`s. This represents the maximum radii to use for each image.
 - `z_values`: An array of `double`s.
 - `output_size`: An array of `long`s.
 
