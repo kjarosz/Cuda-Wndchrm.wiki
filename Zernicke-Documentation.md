@@ -4,6 +4,7 @@
 void CUDASignatures::compute_zernike_on_cuda(pix_data **images, int *widths, int *heights, int *depths, double *outputs, long *sizes)
 __global__ void zernike(pix_data **images, int *widths, int *heights, int *depths, double *d, double *r, double *zvalues, long *output_size);
 __device__ void znl(long n, long l, double *X, double *Y, double *P, int size, double *out_r, double *out_i);
+__device__ double image_moments(pix_data *image, int width, int height, int x, int y);
 ```
 
 # Usage #
@@ -39,5 +40,15 @@ This function in turn calls the `znl` function, which is what generates Zernicke
 - `size`: An `int`. This is the length of each of the `X`, `Y`, and `P` arrays.
 - `out_r`: An array of `double`s. This is the real portion of the "returned" values.
 - `out_i`: An array of `double`s. This is the imaginary portion of the "returned" values.
+
+The `zernike` function also calls the `image_moments` function a few times, which calculates the moment for each image with the following inputs:
+
+- `image`: One of the `pix_data` instances from the `images` variable above.
+- `width`: The corresponding value from the `widths` variable.
+- `height`: The corresponding value from the `heights` variable.
+- `x`: An `int`.
+- `y`: An `int`.
+
+The `zernike` function's `moment10`, `moment00`, and `moment01` variables are each generated using this function. This is done to normalize the coordinates to the center of mass and normalize pixel distances using the maximum radius.
 
 More information on the Zernicke algorithm itself can be found here: http://murphylab.web.cmu.edu/publications/boland/boland_node25.html
