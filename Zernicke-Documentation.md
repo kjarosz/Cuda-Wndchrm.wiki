@@ -28,14 +28,14 @@ This function in turn calls the `zernike` function, with the following inputs:
 - `z_values`: An array of `double`s.
 - `output_size`: An array of `long`s.
 
-This function in turn calls the `znl` function, with the following inputs:
+This function in turn calls the `znl` function, which is what generates Zernicke moments, with the following inputs:
 
-
-- `n`: A `long`.
-- `l`: A `long`.
-- `X`: An array of `double`s.
-- `Y`: An array of `double`s.
-- `P`: An array of `double`s.
+- `n`: A `long` indicating the degree of the moment.
+- `l`: A `long` indicating the angular dependence.
+- `X`: An array of `double`s. One of the coordinate vectors.
+- `Y`: An array of `double`s. One of the coordinate vectors.
+- `P`: An array of `double`s. This is the intensity vector.
+    - Note that `X`, `Y`, and `P` must all be of the same length.
 - `size`: An `int`.
 - `out_r`: An array of `double`s.
 - `out_i`: An array of `double`s.
