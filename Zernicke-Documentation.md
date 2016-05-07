@@ -36,8 +36,8 @@ This function in turn calls the `znl` function, which is what generates Zernicke
 - `Y`: An array of `double`s. One of the coordinate vectors.
 - `P`: An array of `double`s. This is the intensity vector.
     - Note that `X`, `Y`, and `P` must all be of the same length.
-- `size`: An `int`.
-- `out_r`: An array of `double`s.
-- `out_i`: An array of `double`s.
+- `size`: An `int`. This is the length of each of the `X`, `Y`, and `P` arrays.
+- `out_r`: An array of `double`s. This is the real portion of the "returned" values.
+- `out_i`: An array of `double`s. This is the imaginary portion of the "returned" values.
 
 More information on the Zernicke algorithm itself can be found here: http://murphylab.web.cmu.edu/publications/boland/boland_node25.html
